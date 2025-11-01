@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Navigation } from "./components/Navigation";
 import "./globals.css";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,16 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="flex min-h-screen items-center justify-center bg-black font-sans">
+          <main className="flex min-h-screen w-full max-w-3xl flex-col items-center py-32 px-16 bg-black sm:items-start">
+            <Suspense fallback={<div className="text-lg text-zinc-400">Loading...</div>}>
+              <Navigation />
+            </Suspense>
+            <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
+              {children}
+            </div>
+          </main>
+        </div>
       </body>
     </html>
   );
